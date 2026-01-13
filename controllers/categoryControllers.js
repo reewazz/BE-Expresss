@@ -8,7 +8,6 @@ export const createCategory = async (req, res) => {
   
         const check  = await Category.findOne({name})
        
-        
         if (check){
             res.json({message : "name already exists"})
             return

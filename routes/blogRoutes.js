@@ -1,6 +1,7 @@
 import express from "express"
 import Blog from "../model/blog.js";
 import { createBlog } from "../controllers/blogControllers.js";
+import { authMiddleware } from "../middlewares/authMiddleware.js";
 
 const router = express.Router()
 
@@ -16,7 +17,7 @@ const router = express.Router()
 
 router.post("/create",createBlog)
 
-router.get("/get",async(req,res) => {
+router.get("/get",authMiddleware,async(req,res) => {
     try{
         const blogs = await Blog.find().populate("category")
         res.json(blogs)

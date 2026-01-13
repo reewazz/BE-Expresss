@@ -5,6 +5,7 @@ import cors from "cors";
 import { connectDB } from "./database/db.js";
 import blogRoutes from "./routes/blogRoutes.js"
 import categoryRoutes from "./routes/categoryRoutes.js"
+import authRoutes from "./routes/authRoutes.js"
 
 const app = express();
 
@@ -53,6 +54,7 @@ app.listen(8000, () => {
 
 app.use("/blog",blogRoutes)
 app.use("/category",categoryRoutes)
+app.use("/auth",authRoutes)
 
 
 
