@@ -4,8 +4,6 @@ export const createCategory = async (req, res) => {
   try {
 
     const {name} = req.body
-
-  
         const check  = await Category.findOne({name})
        
         if (check){
@@ -22,5 +20,15 @@ export const createCategory = async (req, res) => {
   } catch (error) {
     console.error(error);
     res.sendStatus(400);
+  }
+}
+
+export const getAllCategory = async(req,res)=> {
+  try{
+      const category = await Category.find()
+    res.json(category)
+  }
+  catch(error){
+    console.log(error)
   }
 }

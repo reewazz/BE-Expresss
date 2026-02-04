@@ -17,7 +17,7 @@ const router = express.Router()
 
 router.post("/create",createBlog)
 
-router.get("/get",authMiddleware,async(req,res) => {
+router.get("/get",async(req,res) => {
     try{
         const blogs = await Blog.find().populate("category")
         res.json(blogs)
