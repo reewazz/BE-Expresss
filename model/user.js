@@ -1,11 +1,11 @@
 import mongoose from 'mongoose';
 const { Schema } = mongoose;
 
-const ROLES_ENUM = {
-    USER : 'user',
-    ADMIN : 'admin',
-    VENDOR : 'vendor'
- }
+// const ROLES_ENUM = {
+//     USER : 'user',
+//     ADMIN : 'admin',
+//     VENDOR : 'vendor'
+//  }
 
 const userSchema = new Schema({
   name : {
@@ -14,7 +14,7 @@ const userSchema = new Schema({
   },
   email: String,
   password:String,
-  roles: "admin" || "user" || "vendor"
+//   roles: "admin" || "user" || "vendor"
 
 
 });

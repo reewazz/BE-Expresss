@@ -3,20 +3,33 @@ import dotenv from "dotenv";
 import cors from "cors";
 
 import { connectDB } from "./database/db.js";
-import blogRoutes from "./routes/blogRoutes.js"
-import categoryRoutes from "./routes/categoryRoutes.js"
-import authRoutes from "./routes/authRoutes.js"
+import blogRoutes from "./routes/blogRoutes.js";
+import categoryRoutes from "./routes/categoryRoutes.js";
+import authRoutes from "./routes/authRoutes.js";
+import multer from "multer";
+import path from "path";
+import { upload } from "./controllers/file.js";
 
 const app = express();
 
-
-
-app.use(cors())
+app.use(cors());
 app.use(express.json());
-
 
 dotenv.config();
 connectDB();
+
+app.use("/uploads", express.static(path.join(process.cwd(), "uploads")));
+
+
+
+
+app.post("/upload", upload.array("image",5), function (req, res) {
+  console.log(req.body);
+  console.log(req.files);
+  res.json({
+    message: "uploaded sucessfully",
+  });
+});
 
 app.post("/hello", (req, res) => {
   console.log(req.body);
@@ -29,13 +42,12 @@ app.get("/class", (req, res) => {
 });
 
 app.get("/about/:id", (req, res) => {
- try{
-     console.log(req.params.id);
-  res.send(`This is about ${req.params.id}`);
- }
- catch(error){
-     console.error(error)
- }
+  try {
+    console.log(req.params.id);
+    res.send(`This is about ${req.params.id}`);
+  } catch (error) {
+    console.error(error);
+  }
 });
 
 app.listen(8000, () => {
@@ -52,11 +64,6 @@ app.listen(8000, () => {
 //   }
 // });
 
-app.use("/blog",blogRoutes)
-app.use("/category",categoryRoutes)
-app.use("/auth",authRoutes)
-
-
-
-
-
+app.use("/blog", blogRoutes);
+app.use("/category", categoryRoutes);
+app.use("/auth", authRoutes);

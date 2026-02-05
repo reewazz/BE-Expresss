@@ -2,6 +2,7 @@ import express from "express"
 import Blog from "../model/blog.js";
 import { createBlog } from "../controllers/blogControllers.js";
 import { authMiddleware } from "../middlewares/authMiddleware.js";
+import { upload } from "../controllers/file.js";
 
 const router = express.Router()
 
@@ -15,7 +16,7 @@ const router = express.Router()
 //   }
 // });
 
-router.post("/create",createBlog)
+router.post("/create",upload.single("blogImage"),createBlog)
 
 router.get("/get",async(req,res) => {
     try{

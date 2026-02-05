@@ -9,7 +9,7 @@ const blogSchema = new Schema({
   },
   author: String,
   description: String,
-  image : String,
+  blogImage : String,
   
 
   category : {
