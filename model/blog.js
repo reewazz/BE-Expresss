@@ -10,8 +10,14 @@ const blogSchema = new Schema({
   author: String,
   description: String,
   blogImage : String,
-  
-
+  status:{
+    type:Boolean,
+    default: true
+  },
+  isFeatured: {
+    type:Boolean,
+    default:true
+  },
   category : {
     type:mongoose.Schema.Types.ObjectId,
     ref : "Category"

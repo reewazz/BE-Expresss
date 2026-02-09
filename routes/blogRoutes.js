@@ -29,6 +29,30 @@ router.get("/get",async(req,res) => {
     }
 })
 
+router.get("/getActiveBlogs",async(req,res) => {
+    try{
+        const blogs = await Blog.find({status:true}).populate("category")
+        res.json(blogs)
+    }
+    catch (error){
+ console.error(error);
+    res.sendStatus(400);
+    }
+})
+
+router.get("/getFeaturedBlogs",async(req,res) => {
+    try{
+        const blogs = await Blog.find({status:true,isFeatured:true}).populate("category")
+        res.json(blogs)
+    }
+    catch (error){
+ console.error(error);
+    res.sendStatus(400);
+    }
+})
+
+
+
 router.get("/get/:id",async(req,res) => {
     try{
         const blogs = await Blog.findById(req.params.id)
